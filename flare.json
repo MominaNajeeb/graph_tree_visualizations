@@ -1,0 +1,62 @@
+{
+  "name": "Flare",
+  "children": [
+    {
+      "name": "Analytics",
+      "children": [
+        {
+          "name": "Cluster",
+          "children": [
+            { "name": "AgglomerativeCluster", "value": 100 },
+            { "name": "CommunityStructure", "value": 80 },
+            { "name": "HierarchicalCluster", "value": 120 }
+          ]
+        },
+        {
+          "name": "Graph",
+          "children": [
+            { "name": "ShortestPaths", "value": 90 },
+            { "name": "SpanningTree", "value": 70 },
+            { "name": "MaxFlow", "value": 110 }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Animate",
+      "children": [
+        { "name": "Easing", "value": 120 },
+        { "name": "Transition", "value": 100 },
+        { "name": "Scheduler", "value": 85 }
+      ]
+    },
+    {
+      "name": "Data",
+      "children": [
+        {
+          "name": "Converters",
+          "children": [
+            { "name": "JSONConverter", "value": 60 },
+            { "name": "GraphMLConverter", "value": 110 },
+            { "name": "DelimitedText", "value": 75 }
+          ]
+        },
+        {
+          "name": "Processing",
+          "children": [
+            { "name": "DataSet", "value": 65 },
+            { "name": "DataTable", "value": 95 }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Visualization",
+      "children": [
+        { "name": "Axis", "value": 130 },
+        { "name": "Legend", "value": 115 },
+        { "name": "Layout", "value": 140 }
+      ]
+    }
+  ]
+}

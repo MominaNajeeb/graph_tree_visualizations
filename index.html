@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Tree and Graph Visualization</title>
+
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      text-align: center;
+      background: linear-gradient(120deg, #fde2e4, #e2f0cb, #d0e8f2, #fff1cc);
+      background-size: 400% 400%;
+      transition: background-position 0.3s ease;
+      color: #4E342E;
+    }
+
+    .container {
+      padding: 30px;
+    }
+
+    .logo {
+      width: 75px;
+      margin-top: 10px;
+      animation: floatLogo 3s ease-in-out infinite;
+    }
+
+    @keyframes floatLogo {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 44px;
+      margin-bottom: 8px;
+      color: #4E342E;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 30px;
+      margin-top: 55px;
+      color: #6D4C41;
+    }
+
+    .info {
+      font-size: 16px;
+      font-weight: 500;
+      margin-bottom: 20px;
+      color: #6D4C41;
+    }
+
+    .description {
+      max-width: 900px;
+      margin: 0 auto 25px auto;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    #treemap, 
+    #tree,
+    #forceGraph,
+    #circularGraph {
+      display: flex;
+      justify-content: center;
+      margin-top: 20px;
+      overflow-x: auto;
+    }
+
+    svg {
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 20px;
+      box-shadow: 0px 8px 25px rgba(0,0,0,0.15);
+      padding: 14px;
+    }
+
+    .tooltip {
+      position: absolute;
+      padding: 10px 14px;
+      background: #4E342E;
+      color: white;
+      border-radius: 10px;
+      font-size: 13px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      box-shadow: 0px 4px 12px rgba(0,0,0,0.25);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <img class="logo" src="https://img.icons8.com/color/96/share-2.png" alt="Visualization Logo">
+
+    <h1>Tree and Graph Visualization Project</h1>
+
+    <div class="info">
+      Name: Momina Najeeb <br>
+      Reg No: 2023334
+    </div>
+
+    <p class="description">
+      This project visualizes two types of data structures. 
+      The Flare dataset is shown using tree visualization layouts, while the character relationship dataset is shown using graph visualization layouts.
+      All visualizations include interactive hover tooltips and clickable nodes.
+    </p>
+
+    <h2>Layout 1: Treemap</h2>
+    <div id="treemap"></div>
+
+    <h2>Layout 2: Top-Down Tree</h2>
+    <div id="tree"></div>
+
+    <h2>Layout 3: Force-Directed Graph </h2>
+    <h2>(Interactive: Try moving a node and watch how nodes repel)</h2>
+    <div id="forceGraph"></div>
+
+    <h2>Layout 4: Circular Graph</h2>
+    <div id="circularGraph"></div>
+
+  </div>
+
+  <div class="tooltip" id="tooltip"></div>
+
+  <script src="script.js"></script>
+  <script src="graph.js"></script>
+
+  <script>
+    window.addEventListener("scroll", () => {
+      const scrollY = window.scrollY;
+      const height = document.body.scrollHeight - window.innerHeight;
+      const scrollPercent = height > 0 ? scrollY / height : 0;
+
+      document.body.style.backgroundPosition =
+        `${scrollPercent * 100}% ${scrollPercent * 100}%`;
+    });
+  </script>
+
+</body>
+</html>
